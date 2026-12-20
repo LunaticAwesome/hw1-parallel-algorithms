@@ -35,29 +35,29 @@ All tests passed!
     Array size: 100000000 elements
 
 --- Array 1/5 ---
-  sequential: 11904.44 ms
-  parallel:   3594.80 ms
+  sequential: 12156.39 ms
+  parallel:   4010.74 ms
 
 --- Array 2/5 ---
-  sequential: 11913.44 ms
-  parallel:   3803.65 ms
+  sequential: 12215.86 ms
+  parallel:   3911.85 ms
 
 --- Array 3/5 ---
-  sequential: 11759.88 ms
-  parallel:   3659.74 ms
+  sequential: 12400.60 ms
+  parallel:   4006.65 ms
 
 --- Array 4/5 ---
-  sequential: 11688.04 ms
-  parallel:   3765.57 ms
+  sequential: 12344.00 ms
+  parallel:   3965.37 ms
 
 --- Array 5/5 ---
-  sequential: 11708.17 ms
-  parallel:   3678.69 ms
+  sequential: 12461.91 ms
+  parallel:   4058.17 ms
 
 === Summary ===
-Sequential avg: 11794.79 ms
-Parallel   avg: 3700.49 ms
-Speedup:        3.19x
+Sequential avg: 12315.75 ms
+Parallel   avg: 3990.56 ms
+Speedup:        3.09x
 
 Process finished with exit code 0
 ```

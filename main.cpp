@@ -156,6 +156,47 @@ void tests()
     }
   }
 
+  {
+    auto in = generate_random_sequence(1'000'000, 42);
+    auto seq_copy = in;
+    auto par_copy = in;
+
+    quick_sort_seq(seq_copy);
+    quick_sort_par(par_copy);
+
+    if (seq_copy != par_copy || !std::ranges::is_sorted(seq_copy) || !std::ranges::is_sorted(par_copy))
+    {
+      throw std::runtime_error("Big test equal sort for parallel and sequential failed");
+    }
+  }
+
+  // scaling test
+  {
+    size_t count = 20;
+    auto in = generate_random_sequence(1 << count, 156);
+    double prev = time_ms([&]() {quick_sort_par(in); } );
+    if (!std::ranges::is_sorted(in))
+    {
+      throw std::runtime_error("Base test for benchmark failed");
+    }
+
+    count++;
+    for (; count < 25; count++)
+    {
+      in = generate_random_sequence(1 << count, 156);
+      double time = time_ms([&]() {quick_sort_par(in); } );
+      if (time/prev > 2.5)
+      {
+        throw std::runtime_error("Not n log n assymptotic. Found multiplier: " + std::to_string(time/prev));
+      }
+      if (!std::ranges::is_sorted(in))
+      {
+        throw std::runtime_error("Benchmark return not sorted array. Size: " + std::to_string(1 << count));
+      }
+      prev = time;
+    }
+  }
+
   std::cout << "All tests passed!\n";
 
 }
